@@ -2,14 +2,12 @@
 
 import { motion } from "framer-motion";
 import { WerSindWirSection } from "@/components/uber-uns/WerSindWirSection";
-import { Card } from "@/components/ui/card";
+import { HeroSlideshow, type HeroSlide } from "@/components/ui/hero-slideshow";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { containerVariants, itemVariants } from "@/lib/animations";
 import { PageHeading } from "@/components/ui/page-heading";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { SectionDivider } from "@/components/ui/section-divider";
-import { SplitSection } from "@/components/ui/split-section";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { DecorativeAccents } from "@/components/ui/decorative-accents";
 import { SectionBand } from "@/components/ui/section-band";
@@ -20,6 +18,25 @@ import {
   SECTION_CTA_SPACING,
   CLOSING_SECTION_SURFACE_CLASS,
 } from "@/lib/page-config";
+
+const ABOUT_SLIDES: HeroSlide[] = [
+  {
+    src: "/images/veranstaltungen/gemeinschaft-01.jpg",
+    alt: "Mitglieder von Muslimin e.V. bei einem Treffen",
+  },
+  {
+    src: "/images/veranstaltungen/gemeinschaft-saal-2.jpg",
+    alt: "Gemeinschaftsveranstaltung im Saal",
+  },
+  {
+    src: "/images/veranstaltungen/gemeinschaft-januar-2026-3.jpg",
+    alt: "Begegnung in der Gemeinschaft im Januar 2026",
+  },
+  {
+    src: "/images/philosophie.jpg",
+    alt: "Frauen auf dem Weg zur Moschee",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -32,10 +49,6 @@ export default function AboutPage() {
       <div className="container mx-auto px-4">
         {/* Hero Section */}
         <section className={`relative ${SECTION_HERO_SPACING} overflow-hidden`}>
-          {/* Subtle geometric pattern for depth */}
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none" aria-hidden="true">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,_theme(colors.sage.500)_1px,_transparent_1px)] bg-[length:32px_32px]" />
-          </div>
           <DecorativeAccents preset="hero" />
           <motion.div
             variants={itemVariants}
@@ -50,6 +63,11 @@ export default function AboutPage() {
               Gemeinschaft, Bildung und verlässliche Unterstützung für
               muslimische Frauen in Berlin seit 2011.
             </p>
+            <HeroSlideshow
+              slides={ABOUT_SLIDES}
+              label="Bilder aus dem Vereinsleben"
+              className="mt-12 aspect-[16/9] max-w-4xl mx-auto rounded-2xl border border-sand-300/60 shadow-[0_4px_20px_-6px_rgba(156,96,77,0.12)] md:aspect-[16/7]"
+            />
           </motion.div>
         </section>
 
@@ -65,104 +83,7 @@ export default function AboutPage() {
 
         <SectionDivider variant="accent-line" />
 
-        {/* Vereinsphilosophie Section — SplitSection */}
-        <motion.section
-          variants={itemVariants}
-          className={SECTION_CONTENT_SPACING}
-        >
-          <div className="max-w-5xl mx-auto">
-            <SectionHeading title="Unsere Philosophie" className="mb-10" />
-            <SplitSection
-              imageSrc="/images/philosophie.jpg"
-              imageAlt="Muslimin e.V. – Frauen auf dem Weg zur Moschee"
-              aspectRatio="1:1"
-              imagePosition="top"
-            >
-              <blockquote className="italic text-xl leading-relaxed text-sage-700 md:text-2xl mb-6 border-l-4 border-clay-300 pl-5">
-                &ldquo;Inspiriert von den großen Vorbildern Sayeda Fatima (a)
-                und Sayeda Zainab (a), möchten wir einen Raum schaffen, in dem
-                Frauen ihre spirituelle, intellektuelle und soziale Entwicklung
-                fördern können.&rdquo;
-              </blockquote>
-              <div className="space-y-4 text-lg text-charcoal-700 leading-8">
-                <p>
-                  Was 2011 als Initiative begann, wurde 2018 offiziell als
-                  eingetragener Verein gegründet — mit dem Ziel, muslimische
-                  Frauen in Berlin und bundesweit zu vernetzen und ihnen eine
-                  Stimme zu verleihen.
-                </p>
-                <p>
-                  Wir motivieren Frauen, sich aktiv in die Gemeindearbeit
-                  einzubringen, ihre Talente zu fördern und die Gesellschaft
-                  mitzugestalten.
-                </p>
-              </div>
-            </SplitSection>
-          </div>
-        </motion.section>
-
-        <SectionDivider variant="accent-line" />
-
-        {/* Kernziele Section - wrapped in white band for contrast */}
-        <SectionBand variant="white" className="py-12 md:py-16">
-          <motion.section variants={itemVariants}>
-            <div className="relative mx-auto max-w-5xl px-4">
-              <div className="mx-auto mb-12 max-w-3xl text-center">
-                <SectionHeading
-                  title="Unsere Kernziele"
-                  subtitle="Die Säulen unserer Gemeinschaft."
-                />
-              </div>
-              <div className="grid gap-6 md:grid-cols-2">
-                <Card
-                  hover="lift"
-                  className="text-left p-8 rounded-xl border border-sage-200 bg-gradient-to-br from-sage-50 to-cream-50 shadow-sm"
-                >
-                  <h3 className="text-xl font-semibold text-charcoal-800 mb-2">
-                    Religiöse Bildung
-                  </h3>
-                  <p className="text-sm leading-relaxed text-charcoal-600">
-                    Wissen vertiefen und spirituelle Entwicklung fördern.
-                  </p>
-                </Card>
-                <Card
-                  hover="lift"
-                  className="text-left p-8 rounded-xl border border-clay-200 bg-gradient-to-br from-clay-50 to-cream-50 shadow-sm"
-                >
-                  <h3 className="text-xl font-semibold text-charcoal-800 mb-2">
-                    Muslimische Identität
-                  </h3>
-                  <p className="text-sm leading-relaxed text-charcoal-600">
-                    Selbstbewusstsein stärken und Orientierung geben.
-                  </p>
-                </Card>
-                <Card
-                  hover="lift"
-                  className="text-left p-8 rounded-xl border border-warm-200 bg-gradient-to-br from-warm-50 to-cream-50 shadow-sm"
-                >
-                  <h3 className="text-xl font-semibold text-charcoal-800 mb-2">
-                    Austausch & Dialog
-                  </h3>
-                  <p className="text-sm leading-relaxed text-charcoal-600">
-                    Gemeinschaft leben und gesellschaftliche Themen öffnen.
-                  </p>
-                </Card>
-                <Card
-                  hover="lift"
-                  className="text-left p-8 rounded-xl border border-sand-300 bg-gradient-to-br from-sand-50 to-cream-50 shadow-sm"
-                >
-                  <h3 className="text-xl font-semibold text-charcoal-800 mb-2">
-                    Geschützter Raum
-                  </h3>
-                  <p className="text-sm leading-relaxed text-charcoal-600">
-                    Einen vertrauensvollen Rahmen für Frauen schaffen.
-                  </p>
-                </Card>
-              </div>
-            </div>
-          </motion.section>
-        </SectionBand>
-
+        {/* TODO: "Unsere Entwicklung" ersetzen – Entscheidung Vorstand offen */}
         {/* Statistiken Section — Warm sand-100 surface: light, distinct, on-palette */}
         <section className="py-16 md:py-20 bg-sand-100 relative overflow-hidden">
           {/* Soft sage tint — top right corner */}

@@ -2,53 +2,40 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import dynamic from "next/dynamic";
 import { SectionDivider } from "@/components/ui/section-divider";
 import {
   Globe2,
   GraduationCap,
   Briefcase,
-  Heart,
-  BookOpen,
-  Sparkles,
-  Baby,
+  type LucideIcon,
 } from "lucide-react";
 
-// ─── Core Values ────────────────────────────────────────────────────────────
-const CORE_VALUES = [
-  {
-    icon: Heart,
-    title: "Vielfalt",
-    description: "Mitglieder verschiedenster Herkünfte und Generationen.",
-    iconBg: "bg-sage-100 text-sage-600",
-    border: "border-sage-100",
-  },
-  {
-    icon: BookOpen,
-    title: "Bildung",
-    description: "Eine Plattform um religiöses Wissen zu erlangen.",
-    iconBg: "bg-sand-100 text-sand-700",
-    border: "border-sand-200",
-  },
-  {
-    icon: Sparkles,
-    title: "Engagement",
-    description: "Potenziale entfalten und die Gemeinde stärken.",
-    iconBg: "bg-clay-100 text-clay-600",
-    border: "border-clay-100",
-  },
-  {
-    icon: Baby,
-    title: "Familienfreundlich",
-    description: "Kinderbetreuung für eine kinderfreundliche Atmosphäre.",
-    iconBg: "bg-cream-50 text-charcoal-600",
-    border: "border-cream-200",
-  },
-];
+// German label → English name used in world-atlas
+const COUNTRY_EN: Record<string, string> = {
+  Deutschland: "Germany",
+  Slowakei: "Slovakia",
+  Polen: "Poland",
+  Italien: "Italy",
+  Kosovo: "Kosovo",
+  Aserbaidschan: "Azerbaijan",
+  Irak: "Iraq",
+  Libanon: "Lebanon",
+  Iran: "Iran",
+  Türkei: "Turkey",
+  Palästina: "Palestine",
+  Syrien: "Syria",
+  Togo: "Togo",
+  Tunesien: "Tunisia",
+  Ghana: "Ghana",
+  Brasilien: "Brazil",
+};
 
 // ─── Region data ─────────────────────────────────────────────────────────────
 const REGIONS = [
   {
     label: "Europa",
+    mapFill: "fill-sage-500",
     countries: ["Deutschland", "Slowakei", "Polen", "Italien", "Kosovo"],
     tagClass: "bg-sage-50 text-sage-700 ring-1 ring-sage-200",
     cardBg: "bg-sage-50",
@@ -57,7 +44,8 @@ const REGIONS = [
     borderAccent: "border-l-sage-500",
   },
   {
-    label: "Asien & Naher Osten",
+    label: "Asien",
+    mapFill: "fill-clay-500",
     countries: [
       "Aserbaidschan",
       "Irak",
@@ -75,6 +63,7 @@ const REGIONS = [
   },
   {
     label: "Afrika",
+    mapFill: "fill-warm-500",
     countries: ["Togo", "Tunesien", "Ghana"],
     tagClass: "bg-warm-50 text-warm-600 ring-1 ring-warm-300",
     cardBg: "bg-warm-50",
@@ -84,6 +73,7 @@ const REGIONS = [
   },
   {
     label: "Südamerika",
+    mapFill: "fill-sand-600",
     countries: ["Brasilien"],
     tagClass: "bg-sand-100 text-charcoal-600 ring-1 ring-sand-300",
     cardBg: "bg-cream-50",
@@ -97,6 +87,8 @@ const PROFESSIONS_MARQUEE = [
   "Ärztin",
   "Dozentin",
   "Hebamme",
+  "Juristin",
+  "Physikerin",
   "Psychotherapeutin",
   "IT-Einkaufsmanagerin",
   "Naturwissenschaftlerin",
@@ -135,8 +127,23 @@ const STUDIES_MARQUEE = [
   "Sozialpädagogik",
   "Sprachwissenschaft",
   "Bildungswissenschaften",
-  "Islamwissenschaft",
 ];
+
+const HIGHLIGHTED_COUNTRIES = Object.fromEntries(
+  REGIONS.flatMap((region) =>
+    region.countries.map((country) => [
+      COUNTRY_EN[country] ?? country,
+      { label: country, fillClass: region.mapFill },
+    ]),
+  ),
+);
+
+const MemberWorldMap = dynamic(() => import("./MemberWorldMap"), {
+  ssr: false,
+  loading: () => (
+    <div className="aspect-[800/420] w-full animate-pulse rounded-xl bg-sand-100" />
+  ),
+});
 
 // ─── Animation variants ──────────────────────────────────────────────────────
 const tagVariant = {
@@ -214,6 +221,9 @@ function OriginsSection() {
           16 Länder · Eine Gemeinschaft
         </p>
       </div>
+      <div className="mb-6 overflow-hidden rounded-2xl bg-white p-2 shadow-soft sm:p-4">
+        <MemberWorldMap highlighted={HIGHLIGHTED_COUNTRIES} />
+      </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {REGIONS.map((region, i) => (
           <RegionCard key={region.label} region={region} index={i} inView={inView} />
@@ -227,9 +237,13 @@ function OriginsSection() {
 function MarqueeRow({
   items,
   direction,
+  icon: Icon,
+  iconClassName,
 }: {
   items: string[];
   direction: "left" | "right";
+  icon: LucideIcon;
+  iconClassName: string;
 }) {
   const doubled = [...items, ...items];
   return (
@@ -245,8 +259,9 @@ function MarqueeRow({
         {doubled.map((item, i) => (
           <span
             key={i}
-            className="whitespace-nowrap rounded-full bg-sand-50 px-4 py-1.5 text-sm text-charcoal-700 ring-1 ring-sand-200"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-sand-50 px-4 py-1.5 text-sm text-charcoal-700 ring-1 ring-sand-200"
           >
+            <Icon className={`h-3.5 w-3.5 flex-shrink-0 ${iconClassName}`} aria-hidden="true" />
             {item}
           </span>
         ))}
@@ -279,9 +294,19 @@ function ExpertiseSection() {
           Studienfächer
         </span>
       </div>
-      <MarqueeRow items={PROFESSIONS_MARQUEE} direction="left" />
+      <MarqueeRow
+        items={PROFESSIONS_MARQUEE}
+        direction="left"
+        icon={Briefcase}
+        iconClassName="text-sage-500"
+      />
       <div className="my-2" />
-      <MarqueeRow items={STUDIES_MARQUEE} direction="right" />
+      <MarqueeRow
+        items={STUDIES_MARQUEE}
+        direction="right"
+        icon={GraduationCap}
+        iconClassName="text-clay-500"
+      />
     </motion.div>
   );
 }
@@ -314,48 +339,14 @@ function IdentitiesSection() {
         besonders stolz auf unsere{" "}
         <strong className="font-semibold text-clay-700">Mamas</strong>. Sie
         widmen sich der wohl wichtigsten Aufgabe überhaupt — der Zukunft
-        unserer Gesellschaft: unseren Kindern.
+        unserer Gesellschaft: unseren Kindern. Ebenso stolz sind wir auf
+        unsere{" "}
+        <strong className="font-semibold text-clay-700">Jugendlichen</strong>,
+        die mit Neugier und Engagement in unsere Gemeinschaft hineinwachsen.
       </p>
       <span className="mt-4 inline-block text-xs italic text-charcoal-400">
         Möge Gott euch belohnen!
       </span>
-    </motion.div>
-  );
-}
-
-// ─── CoreValuesSection ───────────────────────────────────────────────────────
-function CoreValuesSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 16 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {CORE_VALUES.map(({ icon: Icon, title, description, iconBg }, i) => (
-          <motion.div
-            key={title}
-            initial={{ opacity: 0, y: 12 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: i * 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-center rounded-2xl bg-white px-4 py-6 text-center shadow-soft"
-          >
-            <div
-              className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl ${iconBg}`}
-            >
-              <Icon className="h-5 w-5" />
-            </div>
-            <h3 className="text-sm font-semibold text-charcoal-800">{title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-charcoal-500">
-              {description}
-            </p>
-          </motion.div>
-        ))}
-      </div>
     </motion.div>
   );
 }
@@ -403,22 +394,10 @@ export function WerSindWirSection() {
 
       {/* ── Identities / Mamas ── */}
       <section aria-labelledby="identitaeten-label">
-        <h3 id="identitaeten-label" className="sr-only">Unsere Mamas</h3>
+        <h3 id="identitaeten-label" className="sr-only">Unsere Mamas &amp; Jugendlichen</h3>
         <IdentitiesSection />
       </section>
 
-      <SectionDivider variant="accent-line" label="was uns vereint" />
-
-      {/* ── Core Values ── */}
-      <section aria-labelledby="unsere-werte">
-        <h3
-          id="unsere-werte"
-          className="mb-6 text-center text-[0.7rem] font-bold uppercase tracking-[0.22em] text-clay-500"
-        >
-          Unsere gemeinsamen Werte
-        </h3>
-        <CoreValuesSection />
-      </section>
     </div>
   );
 }
