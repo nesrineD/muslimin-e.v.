@@ -4,9 +4,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { Mail } from "lucide-react";
 import { SocialMediaSection } from "@/components/SocialMediaSection";
-import { LEGAL_LINKS } from "@/lib/constants";
+import { CONTACT_INFO, LEGAL_LINKS } from "@/lib/constants";
 
 export function Footer() {
   return (
@@ -38,7 +38,7 @@ export function Footer() {
               />
             </Link>
             <p className="max-w-xs text-[13px] leading-relaxed text-sand-100">
-              Im Glauben vereint. Füreinander da.
+              Im Glauben vereint – füreinander da.
             </p>
             <div>
               <SocialMediaSection variant="footer" />
@@ -51,10 +51,13 @@ export function Footer() {
               Kontakt
             </h3>
             <address className="not-italic space-y-2">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold leading-none text-white">
-                <MapPin className="h-4 w-4 flex-shrink-0 text-sand-100" />
-                <span className="text-white">Berlin</span>
-              </p>
+              <a
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold leading-none text-white transition-colors hover:underline hover:underline-offset-4"
+              >
+                <Mail className="h-4 w-4 flex-shrink-0 text-sand-100" />
+                <span>{CONTACT_INFO.email}</span>
+              </a>
             </address>
             <Link
               href="/kontakt"

@@ -12,7 +12,6 @@ import {
   ChevronUp,
   CheckCircle2,
   Mail,
-  Info,
   Lightbulb,
 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -30,6 +29,8 @@ import {
   FOOTER_BRIDGE_SURFACE_CLASS,
 } from "@/lib/page-config";
 import { SectionBand } from "@/components/ui/section-band";
+import { CHARITY_PROJECTS } from "@/lib/constants";
+import { CHARITY_ICONS } from "@/lib/charity-icons";
 
 interface DonationCampaign {
   id: string;
@@ -317,22 +318,6 @@ export default function SpendenPage() {
                   </button>
                 </div>
 
-                <div className="p-4 bg-warm-50 rounded-lg border border-warm-200">
-                  <p className="text-sm font-semibold text-charcoal-800 mb-1 flex items-center gap-1.5">
-                    <Info className="w-3.5 h-3.5 text-warm-600" />
-                    Wichtig:
-                  </p>
-                  <p className="text-sm text-charcoal-700 mb-2">
-                    Bitte als{" "}
-                    <span className="font-bold">
-                      &quot;Freunde und Familie&quot;
-                    </span>{" "}
-                    senden
-                  </p>
-                  <p className="text-xs text-charcoal-600">
-                    Nachricht: <span className="font-semibold">Spende</span>
-                  </p>
-                </div>
               </div>
             </motion.div>
 
@@ -576,6 +561,48 @@ export default function SpendenPage() {
       </section>
 
       <SectionDivider variant="gradient-fade" />
+
+      {/* Charity-Projekte — Anker-Ziele für die Startseite (/spenden#<id>) */}
+      <section id="charity-projekte" className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <motion.div variants={itemVariants} className="text-center mb-12">
+            <SectionHeading
+              title="Unsere Charity-Projekte"
+              accentWord="Charity-Projekte"
+              subtitle="Wähle ein Projekt und unterstütze es gezielt mit deiner Spende."
+            />
+          </motion.div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {CHARITY_PROJECTS.map((project) => {
+              const Icon = CHARITY_ICONS[project.id];
+              return (
+                <motion.article
+                  key={project.id}
+                  id={project.id}
+                  variants={itemVariants}
+                  className="scroll-mt-28 flex flex-col rounded-xl border-2 border-sand-200 bg-gradient-to-br from-white to-sage-50/50 p-7 transition-all target:border-clay-400 target:shadow-lg hover:border-sage-300 hover:shadow-lg"
+                >
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-clay-50 text-clay-600 ring-1 ring-clay-200">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-xl font-bold text-charcoal-800">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 flex-1 leading-relaxed text-charcoal-600">
+                    {project.description}
+                  </p>
+                  <Button variant="secondary" className="mt-6 self-start" asChild>
+                    <a href="#spenden">Für dieses Projekt spenden</a>
+                  </Button>
+                </motion.article>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-center text-sm text-charcoal-500">
+            Bitte gib bei deiner Spende den Projektnamen als Verwendungszweck an.
+          </p>
+        </div>
+      </section>
 
       {/* Transparency + Contact Combined */}
       <section className="py-16 px-4 sm:px-6 lg:px-8">

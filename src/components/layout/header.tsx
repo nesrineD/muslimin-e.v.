@@ -95,7 +95,7 @@ export function Header() {
       }`}
       role="banner"
     >
-      <div className="container mx-auto flex h-16 items-center px-4 xl:h-[72px]">
+      <div className="container mx-auto flex h-20 items-center px-4 xl:h-[88px]">
         {/* Logo with Shrinking Effect */}
         <Link
           href="/"
@@ -107,7 +107,7 @@ export function Header() {
             alt="Muslimin e.V. Logo"
             width={71}
             height={48}
-            className="h-7 w-auto md:h-9"
+            className="h-10 w-auto md:h-12"
             unoptimized
           />
           <div className="hidden sm:flex flex-col">
@@ -131,16 +131,46 @@ export function Header() {
             <ul className="flex items-center gap-6">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`relative text-base font-semibold transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:transition-all after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 rounded-sm px-1 ${
-                      pathname === link.href
-                        ? "text-charcoal-800 after:w-full after:h-[3px] after:bg-clay-600"
-                        : "text-charcoal-800 hover:text-clay-700 after:w-0 after:bg-clay-500 hover:after:w-full"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
+                  {"children" in link ? (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger
+                        className={`relative inline-flex items-center gap-1 text-base font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 rounded-sm px-1 ${
+                          pathname === link.href
+                            ? "text-clay-700"
+                            : "text-charcoal-800 hover:text-clay-700"
+                        }`}
+                      >
+                        {link.label}
+                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="start"
+                        className="min-w-[220px] bg-sand-50"
+                      >
+                        {link.children.map((child) => (
+                          <DropdownMenuItem key={child.href} asChild>
+                            <Link
+                              href={child.href}
+                              className="cursor-pointer text-charcoal-800 focus:text-clay-700"
+                            >
+                              {child.label}
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className={`relative text-base font-semibold transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:transition-all after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500 rounded-sm px-1 ${
+                        pathname === link.href
+                          ? "text-charcoal-800 after:w-full after:h-[3px] after:bg-clay-600"
+                          : "text-charcoal-800 hover:text-clay-700 after:w-0 after:bg-clay-500 hover:after:w-full"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -378,10 +408,12 @@ export function Header() {
                   alt=""
                   width={53}
                   height={36}
-                  className="h-9 w-auto"
+                  className="h-11 w-auto"
                   unoptimized
                 />
-                <span className="text-base font-bold text-charcoal-800">Muslimin e.V.</span>
+                <span className="text-base font-bold text-charcoal-800">
+                  Muslimin e.V.
+                </span>
               </SheetTitle>
             </SheetHeader>
             <motion.div
@@ -407,6 +439,22 @@ export function Header() {
                           <span>{link.label}</span>
                         </div>
                       </Link>
+                      {"children" in link && (
+                        <ul className="ml-4 mt-1 border-l border-sand-300 pl-2">
+                          {link.children
+                            .filter((child) => child.href !== link.href)
+                            .map((child) => (
+                              <li key={child.href}>
+                                <Link
+                                  href={child.href}
+                                  className="flex items-center rounded-md p-3 min-h-[44px] text-sm leading-none text-charcoal-700 transition-colors hover:bg-sage-50 hover:text-sage-700 focus:bg-sage-50"
+                                >
+                                  {child.label}
+                                </Link>
+                              </li>
+                            ))}
+                        </ul>
+                      )}
                     </motion.div>
                   ))}
                 </>

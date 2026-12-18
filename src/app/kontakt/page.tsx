@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { containerVariants, itemVariants } from "@/lib/animations";
 import { PUBLIC_PAGE_WRAPPER_CLASS } from "@/lib/page-config";
-import { Mail, MapPin } from "lucide-react";
+import { Mail } from "lucide-react";
 
 interface FormValues {
   name: string;
@@ -98,10 +98,6 @@ export default function KontaktPage() {
                   <Mail className="h-8 w-8 text-sage-500" />
                   <span>{CONTACT_INFO.email}</span>
                 </a>
-                <div className="flex items-center gap-4 text-charcoal-700">
-                  <MapPin className="h-8 w-8 text-sage-500" />
-                  <span>Berlin, Deutschland</span>
-                </div>
               </CardContent>
             </Card>
           </motion.div>

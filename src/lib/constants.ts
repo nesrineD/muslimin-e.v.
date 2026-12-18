@@ -121,6 +121,11 @@ export const NAV_LINKS = [
     label: "Mitgliedschaft",
     description: "Werden Sie Teil unserer Gemeinschaft",
     icon: "Sparkles",
+    children: [
+      { href: "/mitglied-werden", label: "Mitglied werden" },
+      { href: "/mitglied-werden#aktivitaeten", label: "Mitgliederaktivitäten" },
+      { href: "/mitglied-werden#lesezirkel", label: "Lesezirkel" },
+    ],
   },
   {
     href: "/kontakt",
@@ -154,6 +159,40 @@ export const MEMBER_NAV_LINKS = [
     requiresAuth: true,
   },
 ] as const;
+
+/**
+ * Charity-Projekte — auf der Startseite verlinkt, auf /spenden als Anker (#id)
+ * TODO: Beschreibungen vom Verein finalisieren
+ */
+export const CHARITY_PROJECTS = [
+  {
+    id: "krankenhaeuser",
+    title: "Krankenhäuser",
+    description: "Unterstützung medizinischer Einrichtungen für Menschen in Not.",
+  },
+  {
+    id: "brotfabrik",
+    title: "Brotfabrik",
+    description: "Täglich frisches Brot für Familien, die es am nötigsten brauchen.",
+  },
+  {
+    id: "schule",
+    title: "Schule",
+    description: "Bildung ermöglichen — durch Schulmaterial und Lehrkräfte.",
+  },
+  {
+    id: "patenschaften",
+    title: "Patenschaften",
+    description: "Langfristige Unterstützung für Waisenkinder und Familien.",
+  },
+  {
+    id: "essensspenden-berlin",
+    title: "Essensspenden in Berlin",
+    description: "Warme Mahlzeiten und Lebensmittel direkt vor unserer Haustür.",
+  },
+] as const;
+
+export type CharityProjectId = (typeof CHARITY_PROJECTS)[number]["id"];
 
 /**
  * Footer Legal Links
